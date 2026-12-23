@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICL Picker Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+SC:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one sealed letter to the organisers, then a numbered dispatch log of a match's life (the steps are a real sequence), then loose notes pinned to the page.
+     Single visual world, matching the Picker and Scheduler: pencil on squared paper, in light only by design. */
+  :root{
+    color-scheme: light;
+    --paper:#F2EDE1; --paper-hi:#FFFDF6; --ink:#2B2B2F; --ink-soft:#4A4944; --dim:#6B685F; --faint:#B8B3A6;
+    --blue:#3D63A6; --red:#B5452F; --red-deep:#7A2A1C; --green:#3E7A4A; --ochre:#A07818; --violet:#6A4A9A;
+    --wash-blue:rgba(61,99,166,.16); --wash-red:rgba(181,69,47,.14); --wash-ochre:rgba(201,162,58,.22); --wash-violet:rgba(106,74,154,.14);
+    --f-display:'Cormorant SC', Georgia, 'Times New Roman', serif;
+    --f-hand:'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
+    --f-body:'Manrope', 'Segoe UI', system-ui, sans-serif;
+    --f-mono:'IBM Plex Mono', Consolas, 'Courier New', monospace;
+    --r-a:14px 5px 12px 4px / 4px 12px 5px 14px; --r-b:5px 14px 4px 12px / 12px 4px 14px 5px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; color:var(--ink); font:400 16px/1.55 var(--f-body);
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(ellipse 60% 40% at 15% 6%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
+      repeating-linear-gradient(0deg, rgba(60,60,70,.035) 0 1px, transparent 1px 28px),
+      repeating-linear-gradient(90deg, rgba(60,60,70,.035) 0 1px, transparent 1px 28px);
+    padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+    padding-block:20px 48px;
+  }
+  .wrap{max-width:1040px; margin:0 auto; display:flex; flex-direction:column; gap:64px;}
+  a{color:var(--ink); text-decoration-color:var(--blue); text-underline-offset:3px;}
+  :focus-visible{outline:2px dashed var(--blue); outline-offset:3px;}
+  h1,h2,h3{text-wrap:balance; margin:0;}
+  h2{font:700 clamp(30px, 4.4vw, 42px)/1.05 var(--f-display); letter-spacing:.03em;}
+  h3{font:700 24px/1.12 var(--f-display); letter-spacing:.02em;}
+  p{margin:0;}
+  .eyebrow{font:600 12px/1.2 var(--f-mono); letter-spacing:.2em; text-transform:uppercase; color:var(--dim);}
+  .lede{max-width:62ch; color:var(--ink-soft); font-size:17px;}
+  .sec-head{display:flex; flex-direction:column; gap:10px;}
+
+  /* top bar */
+  .top{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;}
+  .langs{display:flex; gap:6px;}
+  .langs button{min-width:44px; min-height:36px; padding:4px 10px; font:700 12px var(--f-body); letter-spacing:.05em; color:var(--ink-soft); background:transparent; border:1px solid #8A8780; border-radius:var(--r-a); cursor:pointer;}
+  .langs button:nth-child(even){border-radius:var(--r-b);}
+  .langs button[aria-pressed="true"]{color:var(--ink); background:var(--wash-blue); border:2px solid var(--ink);}
+
+  /* hero: the letter */
+  .hero{display:block; padding-top:8px;}
+  .hero-title{display:flex; flex-direction:column; gap:14px;}
+  .hero-title h1{font:700 clamp(46px, 7.4vw, 82px)/.95 var(--f-display); letter-spacing:.03em;}
+  .hero-title h1 .horn{display:block; width:120px; height:66px; margin-bottom:6px; transform:rotate(-6deg);}
+  .underline{display:block; width:min(320px, 80%); height:10px;}
+  .hero-title .tag{font:500 24px/1.15 var(--f-hand); color:var(--ink-soft);}
+  .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;}
+  .btn{display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:8px 22px; font:700 19px/1 var(--f-display); letter-spacing:.05em; text-decoration:none; border-radius:var(--r-b); cursor:pointer; transition:transform .1s, box-shadow .1s;}
+  .btn-ink{background:var(--ink); color:var(--paper); border:2px solid var(--ink); box-shadow:4px 4px 0 rgba(61,99,166,.5);}
+  .btn-line{background:var(--paper-hi); color:var(--ink); border:2px dashed var(--ink-soft);}
+  .btn:hover{transform:translate(-1px,-1px);}
+  .btn-ink:hover{box-shadow:5px 5px 0 rgba(61,99,166,.55);}
+
+  .letter{position:relative; background-color:var(--paper-hi); border:1.5px solid #C9C2B0; border-radius:2px 3px 2px 4px; padding:34px 30px 24px 52px;
+    background-image:linear-gradient(90deg, transparent 34px, rgba(181,69,47,.28) 34px 35.5px, transparent 35.5px), repeating-linear-gradient(0deg, transparent 0 29px, rgba(61,99,166,.10) 29px 30px);
+    box-shadow:3px 4px 0 rgba(58,58,64,.12), 10px 14px 24px -14px rgba(58,58,64,.35); transform:rotate(-.5deg); display:flex; flex-direction:column; gap:14px; font-size:16.5px; line-height:1.75;}
+  .letter::before{content:""; position:absolute; left:0; right:0; top:0; height:7px; background:repeating-linear-gradient(-45deg, var(--red) 0 7px, var(--paper-hi) 7px 14px, var(--blue) 14px 21px, var(--paper-hi) 21px 28px); opacity:.6;}
+  .letter .seal{position:absolute; top:-18px; right:22px; width:58px; height:58px; transform:rotate(10deg); filter:drop-shadow(1px 2px 0 rgba(122,42,28,.35));}
+  .letter .salute, .letter .sign{font:700 26px/1.1 var(--f-hand);}
+  .letter .sign{text-align:right; padding-right:8px;}
+  .letter .meta{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font:500 12px var(--f-mono); color:var(--dim); letter-spacing:.06em;}
+
+  /* three links */
+  .links{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:22px;}
+  .link-card{position:relative; background:rgba(255,255,255,.55); border:2px solid var(--ink); border-radius:var(--r-a); padding:22px 22px 20px; display:flex; flex-direction:column; gap:10px; box-shadow:3px 4px 0 rgba(58,58,64,.14);}
+  .link-card:nth-child(2){border-radius:var(--r-b); transform:rotate(.4deg);}
+  .link-card:nth-child(3){transform:rotate(-.3deg);}
+  .link-card .who{align-self:flex-start; font:700 18px/1.3 var(--f-hand); padding:0 10px; border:2px solid; border-radius:var(--r-a);}
+  .who-all{color:var(--ochre); border-color:var(--ochre); background:var(--wash-ochre);}
+  .who-players{color:var(--blue); border-color:var(--blue); background:var(--wash-blue);}
+  .who-admin{color:var(--red-deep); border-color:var(--red); background:var(--wash-red);}
+  .link-card .url{font:600 12.5px var(--f-mono); color:var(--dim); overflow-wrap:anywhere;}
+  .link-card p{color:var(--ink-soft); font-size:15.5px;}
+
+  /* journey */
+  .filters{display:flex; gap:8px; flex-wrap:wrap;}
+  .chip{min-height:40px; padding:6px 16px; font:600 14px var(--f-body); color:var(--ink); background:rgba(255,255,255,.7); border:1.5px solid var(--ink-soft); border-radius:var(--r-a); cursor:pointer;}
+  .chip:nth-child(even){border-radius:var(--r-b);}
+  .chip[aria-pressed="true"]{border:2.5px solid var(--ink); background-image:radial-gradient(circle at 50% 40%, rgba(201,162,58,.42), rgba(201,162,58,.14) 72%); box-shadow:3px 3px 0 rgba(160,120,30,.5);}
+  .steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:44px; counter-reset:step;}
+  .step{display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.35fr); gap:30px; align-items:start;}
+  .step:nth-child(even) .step-text{order:2;}
+  .step-text{display:flex; flex-direction:column; gap:12px; padding-top:6px;}
+  .step-no{display:flex; align-items:center; gap:12px;}
+  .step-no .n{display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:50%; border:2.5px double var(--blue); color:var(--blue); font:600 18px var(--f-mono); transform:rotate(-8deg); background:rgba(255,255,255,.6);}
+  .roles{display:flex; gap:6px; flex-wrap:wrap;}
+  .role{font:700 12px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; padding:5px 9px 4px; border:2px double; border-radius:3px 6px 4px 5px; transform:rotate(-2deg);}
+  .role-admin{color:var(--red-deep); border-color:var(--red);}
+  .role-player{color:var(--blue); border-color:var(--blue);}
+  .role-streamer{color:var(--violet); border-color:var(--violet);}
+  .step-text p{color:var(--ink-soft);}
+  .look{display:flex; flex-direction:column; gap:6px; margin:0; padding:10px 14px; list-style:none; border-left:3px solid var(--ochre); background:rgba(255,255,255,.5);}
+  .look li{font:500 20px/1.2 var(--f-hand); color:var(--ink);}
+  .look li::before{content:"\2192\00a0"; color:var(--ochre);}
+  .clip{margin:0; display:flex; flex-direction:column; gap:8px; min-width:0;}
+  .frame{position:relative; background:var(--ink); padding:8px; border-radius:6px 8px 6px 9px; box-shadow:5px 6px 0 rgba(58,58,64,.18); max-width:100%;}
+  .frame::before{content:""; display:block; height:14px; margin:-2px 0 6px; background:radial-gradient(circle, #E06A55 0 3.5px, transparent 4px) 4px 50%/14px 14px no-repeat, radial-gradient(circle, #E2B93B 0 3.5px, transparent 4px) 20px 50%/14px 14px no-repeat, radial-gradient(circle, #6BAA6E 0 3.5px, transparent 4px) 36px 50%/14px 14px no-repeat;}
+  .frame video{display:block; width:100%; height:auto; aspect-ratio:1000/640; max-width:100%; border-radius:2px; background:var(--paper);}
+  .clip figcaption{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font:500 12px var(--f-mono); color:var(--dim); letter-spacing:.04em;}
+  .clip figcaption button{font:inherit; color:var(--ink); background:none; border:none; padding:0; text-decoration:underline; text-decoration-color:var(--blue); cursor:pointer; min-height:24px;}
+  .step[hidden]{display:none !important;}
+
+  /* details */
+  .notes{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:22px;}
+  .note{position:relative; background:var(--paper-hi); border:1px solid var(--faint); padding:22px 20px 18px; display:flex; flex-direction:column; gap:8px; box-shadow:2px 3px 0 rgba(58,58,64,.14); transform:rotate(-1deg);}
+  .note:nth-child(3n+2){transform:rotate(.8deg);}
+  .note:nth-child(3n){transform:rotate(-.4deg);}
+  .note::before{content:""; position:absolute; top:-7px; left:50%; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #fff, var(--red) 60%); box-shadow:1px 1px 0 rgba(0,0,0,.3);}
+  .note h3{font-size:21px;}
+  .note p{color:var(--ink-soft); font-size:15px;}
+  .note.wide{grid-column:span 3; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.3fr); gap:24px; align-items:center; transform:rotate(-.3deg);}
+  .note.wide > div{display:flex; flex-direction:column; gap:8px;}
+
+  /* what it takes */
+  .plan{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:28px;}
+  .plan-list{margin:0; padding:0 0 0 2px; list-style:none; display:flex; flex-direction:column; gap:12px;}
+  .plan-list li{display:grid; grid-template-columns:22px minmax(0, 1fr); gap:10px; color:var(--ink-soft);}
+  .plan-list li::before{content:"\2713"; color:var(--green); font-weight:800;}
+  .telegram{background:#F7F0DC; border:1.5px solid #B9AE90; box-shadow:3px 4px 0 rgba(62,122,74,.3); transform:rotate(.6deg); padding:0 0 16px;}
+  .telegram .tg-head{display:flex; justify-content:space-between; gap:12px; padding:5px 14px; background:var(--ink); color:var(--paper); font:600 11px var(--f-mono); letter-spacing:.22em; text-transform:uppercase;}
+  .telegram ol{margin:14px 16px 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; counter-reset:q;}
+  .telegram li{counter-increment:q; background:var(--paper-hi); border:1px solid #D8CFB6; padding:8px 12px; font:600 14px/1.45 var(--f-mono); text-transform:uppercase; letter-spacing:.03em; display:grid; grid-template-columns:auto minmax(0, 1fr); gap:10px;}
+  .telegram li::before{content:counter(q) "."; color:var(--red-deep);}
+  .telegram li .stop{color:var(--red-deep); font-size:11px; letter-spacing:.2em;}
+
+  /* try it */
+  .try{position:relative; border:2.5px solid var(--ink); border-radius:var(--r-b); padding:30px 28px; background-color:rgba(255,255,255,.65);
+    background-image:radial-gradient(ellipse 50% 70% at 12% 30%, var(--wash-ochre), transparent 72%); display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:28px; box-shadow:5px 5px 0 rgba(61,99,166,.3);}
+  .try .left{display:flex; flex-direction:column; gap:12px;}
+  .try .doors{display:flex; flex-direction:column; gap:12px;}
+  .door{display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center; gap:12px; padding:12px 16px; background:var(--paper-hi); border:1.5px solid var(--ink-soft); border-radius:var(--r-a); text-decoration:none; color:var(--ink); transition:transform .1s, box-shadow .1s;}
+  .door:nth-child(even){border-radius:var(--r-b);}
+  .door:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 rgba(58,58,64,.2);}
+  .door b{font:700 20px/1.1 var(--f-display); letter-spacing:.03em;}
+  .door span{display:block; font-size:13.5px; color:var(--dim);}
+  .door .arrow{font:700 22px var(--f-display);}
+  .tip{font:500 20px/1.25 var(--f-hand); color:var(--ink-soft);}
+  .small{font-size:13px; color:var(--dim);}
+  footer{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font:500 12px var(--f-mono); color:var(--dim); letter-spacing:.06em; border-top:1.5px dashed var(--faint); padding-top:14px;}
+
+  @media (max-width:860px){
+    .hero, .step, .plan, .try, .note.wide{grid-template-columns:minmax(0, 1fr);}
+    .step:nth-child(even) .step-text{order:0;}
+    .links, .notes{grid-template-columns:minmax(0, 1fr);}
+    .note.wide{grid-column:auto;}
+  }
+  @media (max-width:520px){
+    .letter{padding:30px 18px 20px 22px; background-image:repeating-linear-gradient(0deg, transparent 0 29px, rgba(61,99,166,.10) 29px 30px); transform:none;}
+    .link-card, .note, .telegram{transform:none !important;}
+    .try{padding:22px 16px;}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none !important;} }
+
+  .hero-title .cta .btn{font-size:20px;}
+  .jump{display:flex; gap:10px; flex-wrap:wrap; align-items:center; font:500 20px var(--f-hand); color:var(--ink-soft);}
+  .jump a{font:700 15px var(--f-body); padding:6px 14px; border:2px solid; border-radius:var(--r-a); text-decoration:none; background:rgba(255,255,255,.7);}
+  .jump a.jp{color:var(--blue); border-color:var(--blue);}
+  .jump a.js{color:var(--violet); border-color:var(--violet); border-radius:var(--r-b);}
+  .part{display:flex; flex-direction:column; gap:26px; scroll-margin-top:16px;}
+  .part-head{display:flex; flex-direction:column; gap:8px; padding-bottom:10px; border-bottom:2px solid var(--ink);}
+  .part-players .part-head h2{color:#22407A;} .part-streamers .part-head h2{color:#4A2E78;}
+  .step-text p b, .note p b, .look li b, .extra li b{font-weight:700; color:var(--ink); background:linear-gradient(transparent 60%, rgba(201,162,58,.28) 60%);}
+  .look li{font:500 15.5px/1.45 var(--f-body);}
+  .extra{background:var(--paper-hi); border:1.5px solid #C9C2B0; padding:22px 24px 20px; box-shadow:3px 4px 0 rgba(58,58,64,.12); display:flex; flex-direction:column; gap:12px; transform:rotate(-.3deg);}
+  .extra ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px;}
+  .extra li{display:grid; grid-template-columns:22px minmax(0,1fr); gap:8px; color:var(--ink-soft);}
+  .extra li::before{content:"\2709"; color:var(--red);}
+  .notes{grid-template-columns:repeat(2, minmax(0, 1fr));}
+  .note.wide{grid-column:span 2;}
+  @media (max-width:520px){ .extra{transform:none; padding:18px 16px;} }
+  .part-spectators .part-head h2{color:#4A2E78;}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="eyebrow" data-t="eyebrow">ICL · Guide for players and streamers</span>
+    <div class="langs" role="group" aria-label="Language" id="langs">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      <button type="button" data-lang="uk" aria-pressed="false">UA</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-title">
+      <h1><svg class="horn" viewBox="0 0 120 60"><path d="M4 51 h7 M9 47 h4 M1 45 h3" stroke="#8A8780" stroke-width="1.2" stroke-linecap="round"/><path d="M31 33 C24 30 18 32 11 27.5 C15 34 22 36.5 30 36.5" fill="#2B2B2F" fill-opacity=".55" stroke="#2B2B2F" stroke-width="1"/><path d="M30 34 C34 26 52 24 64 27 C70 28 74 26 78 22 L84 16 C86 14 90 14 91.5 16.5 L94.5 20.5 C95.5 22.5 93.5 23.5 91.5 22.5 L88 21.5 C86 26.5 84 30.5 80 34 C76 38 66 40 56 40 C46 40 36 40 30 34 Z" fill="#8A6A44" fill-opacity=".38" stroke="#2B2B2F" stroke-width="1.4" stroke-linejoin="round"/><path d="M80 21.5 C76 22 74 25 72 27.5" stroke="#2B2B2F" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M36 38 L23 46 L17 44.5 M44 40 L37 52.5 M68 39 L82 48 L88 46 M74 37 L80.5 52.5" stroke="#2B2B2F" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 31 L106 3.5" stroke="#6A4A2A" stroke-width="1.4" stroke-linecap="round"/><path d="M103 5 L95 3 L97.5 8.6 Z" fill="#B5452F" stroke="#2B2B2F" stroke-width=".7" stroke-linejoin="round"/><path d="M60.5 27.5 L64.5 14.5" stroke="#B5452F" stroke-width="4.2" stroke-linecap="round"/><path d="M60.5 27.5 L64.5 14.5" stroke="#2B2B2F" stroke-width=".8" stroke-linecap="round" opacity=".6"/><path d="M61 27 L57.5 34 L62 36.5" stroke="#2B2B2F" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="65.5" cy="11.2" r="3" fill="#F2DCC0" stroke="#2B2B2F" stroke-width="1"/><path d="M62.6 9.2 L63.6 2 L69.4 3 L68 9.2 Z" fill="#2B2B2F"/><path d="M68.6 4.5 C71.5 5 73 7 73.5 9" stroke="#B5452F" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span data-t="title">How to use the Match Settings Picker</span></h1>
+      <svg class="underline" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C60 2 120 9 180 5 C230 2 270 7 298 4" fill="none" stroke="#3D63A6" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <p class="tag" data-t="tag">Ban and pick the settings for your duel, game by game, from two devices.</p>
+      <div class="cta"><a class="btn btn-ink" href="./" target="_blank" rel="noopener" data-t="ctaOpen">Open the Picker ↗</a></div>
+      <div class="jump"><span data-t="jumpLabel">Jump to:</span><a class="jp" href="#players" data-t="jumpP">I'm a player</a><a class="js" href="#spectators" data-t="jumpS">I'm a streamer or spectator</a></div>
+      <p class="small" data-t="clipsNote">The clips play on their own as you scroll. The badge in the corner shows whose screen you are looking at.</p>
+    </div>
+  </header>
+
+  <section id="players" class="part part-players" aria-labelledby="players-h">
+    <div class="part-head">
+      <span class="eyebrow" data-t="pEyebrow">For players</span>
+      <h2 id="players-h" data-t="pTitle">From room code to final score</h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <div class="step-text">
+          <div class="step-no"><span class="n">1</span><div class="roles"><span class="role role-player" data-t="rP1">Player 1</span></div></div>
+          <h3 data-t="p1t">Create a room</h3>
+          <p data-t="p1d">Player 1 presses <b>Create Room</b>, then <b>Copy code</b> and sends the room code to the opponent, for example in Discord.</p>
+        </div>
+        <figure class="clip"><div class="frame"><video poster="picker-clips/01-create.jpg" muted loop playsinline preload="none" aria-label="Clip: creating a room"><source src="picker-clips/01-create.mp4" type="video/mp4"><source src="picker-clips/01-create.webm" type="video/webm"></video></div><figcaption><span></span><button type="button" class="replay" data-t="replay">Play from the start</button></figcaption></figure>
+      </li>
+      <li class="step">
+        <div class="step-text">
+          <div class="step-no"><span class="n">2</span><div class="roles"><span class="role role-player" data-t="rP2">Player 2</span></div></div>
+          <h3 data-t="p2t">Join the room</h3>
+          <p data-t="p2d">Player 2 types the room code and presses <b>Join as Player 2</b>. Keep the page open on each device for the whole match.</p>
+        </div>
+        <figure class="clip"><div class="frame"><video poster="picker-clips/02-join.jpg" muted loop playsinline preload="none" aria-label="Clip: joining as Player 2"><source src="picker-clips/02-join.mp4" type="video/mp4"><source src="picker-clips/02-join.webm" type="video/webm"></video></div><figcaption><span></span><button type="button" class="replay" data-t="replay">Play from the start</button></figcaption></figure>
+      </li>
+      <li class="step">
+        <div class="step-text">
+          <div class="step-no"><span class="n">3</span><div class="roles"><span class="role role-player" data-t="rP1">Player 1</span></div></div>
+          <h3 data-t="p3t">Set up the match</h3>
+          <p data-t="p3d">Choose the season, league and stage (Group or Playoffs), check both names and press <b>Start Match</b>.</p>
+        </div>
+        <figure class="clip"><div class="frame"><video poster="picker-clips/03-setup.jpg" muted loop playsinline preload="none" aria-label="Clip: setting up the match"><source src="picker-clips/03-setup.mp4" type="video/mp4"><source src="picker-clips/03-setup.webm" type="video/webm"></video></div><figcaption><span></span><button type="button" class="replay" data-t="replay">Play from the start</button></figcaption></figure>
+      </li>
+      <li class="step">
+        <div class="step-text">
+          <div class="step-no"><span class="n">4</span><div class="roles"><span class="role role-player" data-t="rBoth">Both players</span></div></div>
+          <h3 data-t="p4t">Ban</h3>
+          <p data-t="p4d">When it is your turn to ban, pick a nation (from game 3 on, also one setting) and press <b>Confirm Ban</b>. While it is the other player’s turn, you see their choices live.</p>
+        </div>
+        <figure class="clip"><div class="frame"><video poster="picker-clips/04-ban.jpg" muted loop playsinline preload="none" aria-label="Clip: banning a nation"><source src="picker-clips/04-ban.mp4" type="video/mp4"><source src="picker-clips/04-ban.webm" type="video/webm"></video></div><figcaption><span></span><button type="button" class="replay" data-t="replay">Play from the start</button></figcaption></figure>
+      </li>
+      <li class="step">
+        <div class="step-text">
+          <div class="step-no"><span class="n">5</span><div class="roles"><span class="role role-player" data-t="rBoth">Both players</span></div></div>
+          <h3 data-t="p5t">Pick the game settings</h3>
+          <p data-t="p5d">The picker chooses a setting and a nation and presses <b>Confirm Pick</b>. A picked box is closed to that player only; a banned box is closed to both.</p>
+        </div>
+        <figure class="clip"><div class="frame"><video poster="picker-clips/05-pick.jpg" muted loop playsinline preload="none" aria-label="Clip: picking a setting and a nation"><source src="picker-clips/05-pick.mp4" type="video/mp4"><source src="picker-clips/05-pick.webm" type="video/webm"></video></div><figcaption><span></span><button type="button" class="replay" data-t="replay">Play from the start</button></figcaption></figure>
+      </li>
+      <li class="step">
+        <div class="step-text">
+          <div class="step-no"><span class="n">6</span><div class="roles"><span class="role role-player" data-t="rBoth">Both players</span></div></div>
+          <h3 data-t="p6t">Record the result</h3>
+          <p data-t="p6d">After the game, press <b>Continue to result</b>, choose who won and press <b>Continue</b>. The next game starts straight away.</p>
+        </div>
+        <figure class="clip"><div class="frame"><video poster="picker-clips/06-result.jpg" muted loop playsinline preload="none" aria-label="Clip: recording the winner"><source src="picker-clips/06-result.mp4" type="video/mp4"><source src="picker-clips/06-result.webm" type="video/webm"></video></div><figcaption><span></span><button type="button" class="replay" data-t="replay">Play from the start</button></figcaption></figure>
+      </li>
+      <li class="step">
+        <div class="step-text">
+          <div class="step-no"><span class="n">7</span><div class="roles"><span class="role role-player" data-t="rBoth">Both players</span></div></div>
+          <h3 data-t="p7t">Misclicked?</h3>
+          <p data-t="p7d">Press <b>Request undo</b> straight after a wrong ban or pick. Your opponent presses <b>Approve undo</b> and the move is taken back.</p>
+        </div>
+        <figure class="clip"><div class="frame"><video poster="picker-clips/08-undo.jpg" muted loop playsinline preload="none" aria-label="Clip: undoing a pick"><source src="picker-clips/08-undo.mp4" type="video/mp4"><source src="picker-clips/08-undo.webm" type="video/webm"></video></div><figcaption><span></span><button type="button" class="replay" data-t="replay">Play from the start</button></figcaption></figure>
+      </li>
+    </ol>
+  </section>
+
+  <section id="spectators" class="part part-spectators" aria-labelledby="spectators-h">
+    <div class="part-head">
+      <span class="eyebrow" data-t="sEyebrow">For streamers and spectators</span>
+      <h2 id="spectators-h" data-t="sTitle">Follow the draft without taking a seat</h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <div class="step-text">
+          <div class="step-no"><span class="n">1</span><div class="roles"><span class="role role-streamer" data-t="rSpec">Streamer / spectator</span></div></div>
+          <h3 data-t="s1t">Watch a match live</h3>
+          <p data-t="s1d">Type the room code and press <b>Watch (streamer / spectator)</b>, or open the watch link a player sends you (<b>Room</b> menu → <b>Copy watch link</b>). You see every ban and pick live, but cannot change anything, and the Player 2 seat stays free.</p>
+        </div>
+        <figure class="clip"><div class="frame"><video poster="picker-clips/07-watch.jpg" muted loop playsinline preload="none" aria-label="Clip: watching a match as a streamer"><source src="picker-clips/07-watch.mp4" type="video/mp4"><source src="picker-clips/07-watch.webm" type="video/webm"></video></div><figcaption><span></span><button type="button" class="replay" data-t="replay">Play from the start</button></figcaption></figure>
+      </li>
+    </ol>
+  </section>
+
+  <div class="cta" style="justify-content:center;"><a class="btn btn-ink" href="./" target="_blank" rel="noopener" data-t="ctaOpen">Open the Picker ↗</a></div>
+  <footer><span>International Cossacks League</span><span data-t="foot">Match Settings Picker · guide</span></footer>
+</div>
+<script>
+const I18N = {
+"pl": {
+"eyebrow": "ICL · Poradnik dla graczy i streamerów",
+"title": "Jak korzystać z Pickera",
+"tag": "Banujcie i wybierajcie ustawienia pojedynku, gra po grze, z dwóch urządzeń.",
+"ctaOpen": "Otwórz Picker ↗",
+"jumpLabel": "Przejdź do:",
+"jumpP": "Jestem graczem",
+"jumpS": "Jestem streamerem lub widzem",
+"clipsNote": "Nagrania odtwarzają się same podczas przewijania. Etykieta w rogu pokazuje, czyj ekran widzisz.",
+"pEyebrow": "Dla graczy",
+"pTitle": "Od kodu pokoju do wyniku końcowego",
+"rPlayer": "Gracz",
+"rP1": "Gracz 1",
+"rP2": "Gracz 2",
+"rBoth": "Obaj gracze",
+"rSpec": "Streamer / widz",
+"p1t": "Utwórz pokój",
+"p1d": "Gracz 1 naciska <b>Utwórz pokój</b>, potem <b>Kopiuj kod</b> i wysyła kod pokoju przeciwnikowi, np. na Discordzie.",
+"p2t": "Dołącz do pokoju",
+"p2d": "Gracz 2 wpisuje kod pokoju i naciska <b>Dołącz jako Gracz 2</b>. Trzymajcie stronę otwartą na obu urządzeniach przez cały mecz.",
+"p3t": "Ustaw mecz",
+"p3d": "Wybierz sezon, ligę i etap (Grupa lub Play-off), sprawdź oba imiona i naciśnij <b>Rozpocznij mecz</b>.",
+"p4t": "Ban",
+"p4d": "Gdy jest twoja kolej na bana, wybierz naród (od 3. gry także jedno ustawienie) i naciśnij <b>Potwierdź bana</b>. Gdy kolej ma przeciwnik, widzisz jego wybory na żywo.",
+"p5t": "Wybierz ustawienia gry",
+"p5d": "Wybierający wskazuje ustawienie i naród, potem naciska <b>Potwierdź wybór</b>. Wybrane pole jest zamknięte tylko dla tego gracza, zbanowane — dla obu.",
+"p6t": "Zapisz wynik",
+"p6d": "Po grze naciśnij <b>Przejdź do wyniku</b>, wskaż zwycięzcę i naciśnij <b>Dalej</b>. Następna gra zaczyna się od razu.",
+"p7t": "Pomyłka?",
+"p7d": "Zaraz po błędnym banie lub wyborze naciśnij <b>Poproś o wycofanie</b>. Przeciwnik naciska <b>Zatwierdź wycofanie</b> i ruch zostaje cofnięty.",
+"sEyebrow": "Dla streamerów i widzów",
+"sTitle": "Śledź draft bez zajmowania miejsca",
+"s1t": "Oglądaj mecz na żywo",
+"s1d": "Wpisz kod pokoju i naciśnij <b>Oglądaj (streamer / widz)</b> albo otwórz link dla widzów od gracza (menu <b>Pokój</b> → <b>Kopiuj link dla widzów</b>). Widzisz każdy ban i wybór na żywo, ale nie możesz niczego zmienić, a miejsce Gracza 2 pozostaje wolne.",
+"foot": "Wybór ustawień meczu · poradnik",
+"replay": "Odtwórz od początku"
+},
+"ru": {
+"eyebrow": "ICL · Инструкция для игроков и стримеров",
+"title": "Как пользоваться Пикером",
+"tag": "Баньте и выбирайте настройки дуэли, игра за игрой, с двух устройств.",
+"ctaOpen": "Открыть Пикер ↗",
+"jumpLabel": "Перейти:",
+"jumpP": "Я игрок",
+"jumpS": "Я стример или зритель",
+"clipsNote": "Ролики запускаются сами при прокрутке. Метка в углу показывает, чей это экран.",
+"pEyebrow": "Для игроков",
+"pTitle": "От кода комнаты до итогового счёта",
+"rPlayer": "Игрок",
+"rP1": "Игрок 1",
+"rP2": "Игрок 2",
+"rBoth": "Оба игрока",
+"rSpec": "Стример / зритель",
+"p1t": "Создайте комнату",
+"p1d": "Игрок 1 нажимает <b>Создать комнату</b>, затем <b>Копировать код</b> и отправляет код комнаты сопернику, например в Discord.",
+"p2t": "Войдите в комнату",
+"p2d": "Игрок 2 вводит код комнаты и нажимает <b>Войти как Игрок 2</b>. Держите страницу открытой на обоих устройствах весь матч.",
+"p3t": "Настройте матч",
+"p3d": "Выберите сезон, лигу и стадию (Группа или Плей-офф), проверьте оба имени и нажмите <b>Начать матч</b>.",
+"p4t": "Бан",
+"p4d": "Когда ваша очередь банить, выберите нацию (с 3-й игры ещё и одну настройку) и нажмите <b>Подтвердить бан</b>. Пока ходит соперник, вы видите его выбор вживую.",
+"p5t": "Выберите настройки игры",
+"p5d": "Выбирающий отмечает настройку и нацию и нажимает <b>Подтвердить выбор</b>. Выбранное поле закрыто только для этого игрока, забаненное — для обоих.",
+"p6t": "Запишите результат",
+"p6d": "После игры нажмите <b>Перейти к результату</b>, укажите победителя и нажмите <b>Далее</b>. Следующая игра начинается сразу.",
+"p7t": "Ошиблись?",
+"p7d": "Сразу после ошибочного бана или выбора нажмите <b>Запросить отмену</b>. Соперник нажимает <b>Подтвердить отмену</b>, и ход отменяется.",
+"sEyebrow": "Для стримеров и зрителей",
+"sTitle": "Следите за драфтом, не занимая место игрока",
+"s1t": "Смотрите матч вживую",
+"s1d": "Введите код комнаты и нажмите <b>Смотреть (стример / зритель)</b> или откройте ссылку для зрителей от игрока (меню <b>Комната</b> → <b>Копировать ссылку для зрителей</b>). Вы видите каждый бан и выбор вживую, но ничего не можете изменить, а место Игрока 2 остаётся свободным.",
+"foot": "Выбор настроек матча · инструкция",
+"replay": "Смотреть с начала"
+},
+"uk": {
+"eyebrow": "ICL · Інструкція для гравців і стрімерів",
+"title": "Як користуватися Пікером",
+"tag": "Баньте й обирайте налаштування дуелі, гра за грою, з двох пристроїв.",
+"ctaOpen": "Відкрити Пікер ↗",
+"jumpLabel": "Перейти:",
+"jumpP": "Я гравець",
+"jumpS": "Я стрімер або глядач",
+"clipsNote": "Ролики запускаються самі під час прокручування. Мітка в кутку показує, чий це екран.",
+"pEyebrow": "Для гравців",
+"pTitle": "Від коду кімнати до фінального рахунку",
+"rPlayer": "Гравець",
+"rP1": "Гравець 1",
+"rP2": "Гравець 2",
+"rBoth": "Обидва гравці",
+"rSpec": "Стрімер / глядач",
+"p1t": "Створіть кімнату",
+"p1d": "Гравець 1 натискає <b>Створити кімнату</b>, потім <b>Копіювати код</b> і надсилає код кімнати суперникові, наприклад у Discord.",
+"p2t": "Увійдіть до кімнати",
+"p2d": "Гравець 2 вводить код кімнати й натискає <b>Увійти як Гравець 2</b>. Тримайте сторінку відкритою на обох пристроях увесь матч.",
+"p3t": "Налаштуйте матч",
+"p3d": "Оберіть сезон, лігу й стадію (Група або Плей-оф), перевірте обидва імені й натисніть <b>Почати матч</b>.",
+"p4t": "Бан",
+"p4d": "Коли ваша черга банити, оберіть націю (з 3-ї гри ще й одне налаштування) і натисніть <b>Підтвердити бан</b>. Поки ходить суперник, ви бачите його вибір наживо.",
+"p5t": "Оберіть налаштування гри",
+"p5d": "Той, хто обирає, позначає налаштування й націю та натискає <b>Підтвердити вибір</b>. Обране поле закрите лише для цього гравця, забанене — для обох.",
+"p6t": "Запишіть результат",
+"p6d": "Після гри натисніть <b>Перейти до результату</b>, вкажіть переможця й натисніть <b>Далі</b>. Наступна гра починається одразу.",
+"p7t": "Помилилися?",
+"p7d": "Одразу після помилкового бану чи вибору натисніть <b>Запросити відміну</b>. Суперник натискає <b>Підтвердити відміну</b>, і хід скасовується.",
+"sEyebrow": "Для стрімерів і глядачів",
+"sTitle": "Стежте за драфтом, не займаючи місце гравця",
+"s1t": "Дивіться матч наживо",
+"s1d": "Введіть код кімнати й натисніть <b>Дивитися (стример / глядач)</b> або відкрийте посилання для глядачів від гравця (меню <b>Кімната</b> → <b>Копіювати посилання для глядачів</b>). Ви бачите кожен бан і вибір наживо, але нічого не можете змінити, а місце Гравця 2 лишається вільним.",
+"foot": "Вибір налаштувань матчу · інструкція",
+"replay": "Дивитися з початку"
+}
+};
+const nodes = [...document.querySelectorAll('[data-t]')];
+nodes.forEach(n => { n.dataset.en = n.innerHTML; });
+const TITLES = {en:'ICL Picker Guide', pl:'ICL — Poradnik Pickera', ru:'ICL — Инструкция к Пикеру', uk:'ICL — Інструкція до Пікера'};
+function setLang(l){
+  const dict = I18N[l] || {};
+  nodes.forEach(n => { const v = dict[n.dataset.t]; n.innerHTML = (l !== 'en' && v) ? v : n.dataset.en; });
+  document.documentElement.lang = l;
+  document.title = TITLES[l] || TITLES.en;
+  document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  try{ localStorage.setItem('icl_lang', l); }catch(e){}
+}
+document.getElementById('langs').addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if(b) setLang(b.dataset.lang); });
+let start = null;
+try{ let q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); if(q === 'ua') q = 'uk'; if(q === 'en' || I18N[q]) start = q; }catch(e){}
+if(!start){ try{ const s = localStorage.getItem('icl_lang'); if(s && (s === 'en' || I18N[s])) start = s; }catch(e){} }
+if(!start){ const nav = (navigator.language || '').slice(0, 2).toLowerCase(); start = I18N[nav] ? nav : 'en'; }
+setLang(start);
+
+/* clips play while on screen; with reduced motion they wait for the viewer */
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vids = [...document.querySelectorAll('video')];
+vids.forEach(v => { v.controls = reduce; v.addEventListener('click', () => { v.paused ? v.play().catch(()=>{}) : v.pause(); }); });
+if(!reduce && 'IntersectionObserver' in window){
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    const v = en.target;
+    if(en.isIntersecting && en.intersectionRatio > 0.45){ if(v.preload === 'none') v.preload = 'auto'; v.play().catch(() => { v.controls = true; }); }
+    else v.pause();
+  }), {threshold:[0, .45, .8]});
+  vids.forEach(v => io.observe(v));
+} else { vids.forEach(v => { v.controls = true; }); }
+document.querySelectorAll('.replay').forEach(btn => btn.addEventListener('click', () => {
+  const v = btn.closest('.clip').querySelector('video'); v.currentTime = 0; v.play().catch(() => { v.controls = true; });
+}));
+</script>
+</body>
+</html>
